@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeRead English Translator 设置</title>
+<style>
+    :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: #f3f4f6;
+        color: #1f2937;
+    }
+
+    main {
+        max-width: 760px;
+        margin: 32px auto 64px;
+        padding: 0 20px;
+    }
+
+    h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+    }
+
+    .version {
+        color: #6b7280;
+        font-size: 14px;
+        font-weight: normal;
+        margin-left: 8px;
+    }
+
+    .subtitle {
+        color: #6b7280;
+        font-size: 14px;
+        margin: 0 0 24px;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+    }
+
+    .hint {
+        color: #6b7280;
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 6px 0 12px;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    input,
+    select {
+        font: inherit;
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #111827;
+    }
+
+    input[type="password"] {
+        flex: 1 1 320px;
+        min-width: 220px;
+    }
+
+    button {
+        font: inherit;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        background: #0099ee;
+        color: #ffffff;
+        cursor: pointer;
+    }
+
+    button:hover {
+        filter: brightness(0.95);
+    }
+
+    button.secondary {
+        background: #e5e7eb;
+        color: #111827;
+    }
+
+    button.danger {
+        background: #dc2626;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .status {
+        font-size: 13px;
+        min-height: 20px;
+        margin: 10px 0 0;
+        color: #6b7280;
+    }
+
+    .status.ok {
+        color: #15803d;
+    }
+
+    .status.error {
+        color: #dc2626;
+    }
+
+    footer {
+        color: #6b7280;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        body {
+            background: #111827;
+            color: #e5e7eb;
+        }
+
+        .card {
+            background: #1f2937;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .hint,
+        .subtitle,
+        .version,
+        .status,
+        footer {
+            color: #9ca3af;
+        }
+
+        input,
+        select {
+            background: #111827;
+            color: #e5e7eb;
+            border-color: #374151;
+        }
+
+        button.secondary {
+            background: #374151;
+            color: #e5e7eb;
+        }
+    }
+</style>
+</head>
+<body>
+<main>
+    <h1>WeRead English Translator <span class="version" id="version"></span></h1>
+    <p class="subtitle">微信读书中文正文英文重译 · 本地设置</p>
+
+    <section class="card">
+        <h2>本地服务令牌</h2>
+        <p class="hint">
+            必须与后端 <code>WR_LOCAL_TOKEN</code> 一致，格式为 64 位小写十六进制。
+            令牌保存在浏览器会话存储中，浏览器重启或扩展重载后失效。
+        </p>
+        <div class="row">
+            <input id="token" type="password" placeholder="粘贴 64 位小写十六进制令牌" autocomplete="off">
+            <button id="save-token">保存</button>
+            <button id="clear-token" class="secondary">清除</button>
+        </div>
+        <p class="status" id="token-status"></p>
+    </section>
+
+    <section class="card">
+        <h2>本地服务连接</h2>
+        <p class="hint">后端默认监听 127.0.0.1:8765。</p>
+        <div class="row">
+            <button id="check-health">测试连接</button>
+        </div>
+        <p class="status" id="health-status"></p>
+    </section>
+
+    <section class="card">
+        <h2>译文缓存</h2>
+        <p class="hint">
+            仅保存在本地浏览器，最多 300 条，有效期 7 天。
+            缓存命中时不会截图或请求后端。
+        </p>
+        <div class="row">
+            <button id="refresh-cache" class="secondary">刷新</button>
+            <button id="clear-cache" class="danger">清空缓存</button>
+        </div>
+        <p class="status" id="cache-summary">正在读取…</p>
+        <p class="status" id="cache-status"></p>
+    </section>
+
+    <section class="card">
+        <h2>覆盖层配色</h2>
+        <label>
+            配色模式
+            <select id="overlay-theme">
+                <option value="auto">跟随阅读页（推荐）</option>
+                <option value="dark">始终深色</option>
+                <option value="light">始终浅色</option>
+            </select>
+        </label>
+        <p class="status" id="settings-status"></p>
+    </section>
+
+    <section class="card">
+        <h2>连续翻译 / 屏幕共享</h2>
+        <label>
+            手动共享会话保持时间
+            <select id="session-ttl">
+                <option value="60">60 秒</option>
+                <option value="120">120 秒（默认）</option>
+                <option value="300">5 分钟</option>
+                <option value="600">10 分钟</option>
+            </select>
+        </label>
+        <p class="hint">
+            无操作后自动停止屏幕共享；阅读页上的“停止共享”可立即结束。
+            自动“连”模式使用独立的捕获流。
+        </p>
+    </section>
+
+    <footer>
+        模型 API Key 仅配置在后端环境变量中，不进入浏览器扩展。
+        译文缓存与设置只保存在本地浏览器 Profile，不会同步或提交到 Git。
+    </footer>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

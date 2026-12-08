@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "WeRead English Translator PoC",
+    "version": "0.0.17",
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "http://127.0.0.1/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://weread.qq.com/web/reader/*"],
+            "js": ["content.js"]
+        }
+    ],
+    "options_ui": {
+        "page": "options.html",
+        "open_in_tab": true
+    }
+}

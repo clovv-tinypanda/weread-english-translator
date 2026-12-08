@@ -1,0 +1,24 @@
+{
+  "name": "weread-english-translator",
+  "version": "0.0.17",
+  "description": "Translate the visible Chinese text of the WeRead web reader into English with local OCR and an OpenAI-compatible model.",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/clovv-tinypanda/weread-english-translator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clovv-tinypanda/weread-english-translator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/clovv-tinypanda/weread-english-translator/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "browser": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node tools/test-browser.mjs --open",
+    "browser:check": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node tools/test-browser.mjs --check",
+    "regression": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node tools/regression.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

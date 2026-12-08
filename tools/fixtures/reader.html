@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>微信读书 - 回归测试样本</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+        font-family: serif;
+    }
+
+    body {
+        height: 27089px;
+    }
+
+    .readerTopBar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 72px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid #e0e0e0;
+        z-index: 100;
+    }
+
+    .page {
+        position: relative;
+        margin-top: 72px;
+        height: 27017px;
+    }
+
+    /* 模拟微信读书单页阅读模式的正文容器 */
+    .renderTargetContent {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 798px;
+        margin-left: -399px;
+        height: 27017px;
+        overflow: hidden;
+        background: #ffffff;
+        color: #222222;
+    }
+
+    .renderTargetContent p {
+        margin: 0;
+        padding: 8px 32px;
+        font-size: 20px;
+        line-height: 40px;
+    }
+
+    /* 两个模拟 Canvas，正文滚动较深时均位于视口之外 */
+    canvas {
+        position: absolute;
+        left: 0;
+        width: 798px;
+        height: 1400px;
+        opacity: 0;
+    }
+
+    #canvas-0 { top: 0; }
+    #canvas-1 { top: 1400px; }
+</style>
+</head>
+<body>
+    <header class="readerTopBar">微信读书 · 回归测试样本</header>
+    <div class="page">
+        <div class="renderTargetContent">
+            <canvas id="canvas-0" width="798" height="1400"></canvas>
+            <canvas id="canvas-1" width="798" height="1400"></canvas>
+            <div id="paragraphs"></div>
+        </div>
+    </div>
+    <script>
+        // 生成合成中文段落，仅用于布局与截图，不是任何书籍内容。
+        const container = document.querySelector("#paragraphs");
+        const paragraph = "这是用于回归测试的合成文本，仅验证正文定位、截图与译文覆盖行为。";
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < 900; i += 1) {
+            const p = document.createElement("p");
+            p.textContent = `${i + 1}. ${paragraph}`;
+            fragment.appendChild(p);
+        }
+
+        container.appendChild(fragment);
+    </script>
+</body>
+</html>
